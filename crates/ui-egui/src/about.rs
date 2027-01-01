@@ -2,7 +2,6 @@
 //! ArtCraft mark and version; Contributors and Models are the compiled-in credits (`crate::credits`).
 
 use egui::{Color32, Rect, pos2, vec2};
-use serde_json::json;
 
 use crate::DesignApp;
 
@@ -74,7 +73,7 @@ mod framework {
     use craft_ui_widgets::list::{ThumbAspect, ThumbSize};
     use craft_ui_widgets::primitives::Span;
     use craft_ui_widgets::runtime::overlay::Backdrop;
-    use craft_ui_widgets::style::{TypeRole, Variant};
+    use craft_ui_widgets::style::TypeRole;
     use craft_ui_widgets::text::SelectableText;
 
     pub(super) fn show(app: &mut DesignApp, ctx: &egui::Context) {
