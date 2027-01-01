@@ -475,6 +475,20 @@ mod read_tests {
     }
 
     #[test]
+    fn whole_file_reads_refuse_a_file_past_the_cap() {
+        let dir = std::env::temp_dir().join(format!("dc-io-cap-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("huge.designcraft");
+        // A sparse file: the length is past the cap without writing the bytes.
+        let file = std::fs::File::create(&path).unwrap();
+        file.set_len(MAX_FILE_BYTES + 1).unwrap();
+        drop(file);
+        let e = read_file(&path).unwrap_err();
+        assert!(e.contains("longer than"), "{e}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
     fn whole_file_reads_read_whole_files() {
         let dir = std::env::temp_dir().join(format!("dc-io-read-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
