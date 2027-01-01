@@ -151,9 +151,9 @@ mod framework {
 #[cfg(all(test, not(target_arch = "wasm32")))]
 mod tests {
     use super::{DesignApp, Rect, pos2, vec2};
-    use serde_json::json;
     use egui::{Event, Key, Modifiers, OutputCommand, PointerButton, Pos2};
     use egui_kittest::kittest::{NodeT as _, Queryable as _};
+    use serde_json::json;
 
     fn run_frame(app: &mut DesignApp, ctx: &egui::Context, events: Vec<Event>, native_menu_cmd: Option<&str>) -> egui::FullOutput {
         let mut input = egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1280.0, 900.0))), events, ..Default::default() };
