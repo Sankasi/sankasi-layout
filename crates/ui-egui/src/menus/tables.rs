@@ -715,14 +715,7 @@ pub const MENUS: &[(&str, &[&str])] = &[
             "ui:window.controlBarDock",
         ],
     ),
-    (
-        "Help",
-        &[
-            "cmd:file.newSample",
-            "-",
-            "ui:help.about",
-        ],
-    ),
+    ("Help", &["cmd:file.newSample", "-", "ui:help.about"]),
 ];
 
 /// The built-in workspaces, in InDesign's order.
