@@ -64,6 +64,11 @@ struct App {
 }
 
 impl eframe::App for App {
+    /// Opaque window fill, so the surface never shows the compositor's background
+    /// (bright on a light wallpaper) before the first frame paints.
+    fn clear_color(&self, visuals: &egui::Visuals) -> [f32; 4] {
+        visuals.window_fill().to_normalized_gamma_f32()
+    }
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.startup.enter();
         // Queue/deadline work only. A hidden `run_logic` tick also reports pass index zero, so

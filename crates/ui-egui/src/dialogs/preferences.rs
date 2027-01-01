@@ -295,7 +295,7 @@ pub(crate) const SECTIONS: &[Section] = &[
             "Check Links When Opening Documents",
             "Saving",
             "Save documents as:",
-            "DesignCraft (.designcraft)",
+            "Layout (.designcraft)",
             "InDesign Markup (.idml)",
         ],
         files_page,
@@ -1087,7 +1087,7 @@ fn files(ui: &mut Ui, d: &mut Dialog, lang: &str) {
             "saveFormat",
             &tr("Save documents as:"),
             &save_format,
-            &[("designcraft", "DesignCraft (.designcraft)"), ("idml", "InDesign Markup (.idml)")],
+            &[("designcraft", "Layout (.designcraft)"), ("idml", "InDesign Markup (.idml)")],
             lang,
         );
         Text::new(tr("InDesign Markup: new documents are saved as .idml, and an opened .idml file is saved back to itself."))
